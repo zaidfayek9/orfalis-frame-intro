@@ -36,6 +36,12 @@
             var img = li.querySelector('img');
             img.src = p.image; img.alt = p.alt;
             li.querySelector('[data-piece-name]').textContent = p.name;
+            var priceEl = li.querySelector('[data-piece-price]');
+            if (priceEl) {
+              var known = p.price && p.price !== 'Price on request';
+              if (known) { priceEl.textContent = p.price; priceEl.hidden = false; }
+              else { priceEl.hidden = true; }
+            }
             li.querySelector('a').href = 'product.html?p=' + p.slug;
             homeRow.appendChild(li);
           });
@@ -168,7 +174,9 @@
           var card = document.createElement('div');
           card.className = node.className + ' orf-coll--soon';
           while (node.firstChild) card.appendChild(node.firstChild);
-          card.querySelector('[data-coll-cta]').textContent = shop.cardCtaSoon;
+          var soonCta = card.querySelector('[data-coll-cta]');
+          if (shop.cardCtaSoon) soonCta.textContent = shop.cardCtaSoon;
+          else soonCta.hidden = true;
           node = card;
         }
         grid.appendChild(node);
@@ -251,8 +259,28 @@
   for (var pi = 0; pi < C.pieces.length; pi++) {
     if (C.pieces[pi].slug === asked) p = C.pieces[pi];
   }
-  if (!p) p = C.pieces[0];
   var pdp = C.pdp || {};
+
+  /* No slug, or a slug the studio has not published: say so and point to the
+     Shop. Never fall back to another piece. */
+  if (!p) {
+    var empty = document.querySelector('[data-pdp-empty]');
+    if (empty) {
+      empty.hidden = false;
+      var hide = function (sel) {
+        var el = document.querySelector(sel);
+        if (el) el.hidden = true;
+      };
+      hide('.orf-pdp');
+      hide('.orf-related');
+      hide('.orf-stickybar');
+      all('[data-pdp-empty-title]', pdp.emptyTitle || 'This piece is not available.');
+      all('[data-pdp-empty-body]', pdp.emptyBody || '');
+      all('[data-pdp-empty-cta]', pdp.emptyCta || 'Go to the Shop');
+      document.title = (pdp.emptyTitle || 'Piece not available') + ' — Orfalis';
+    }
+    return;
+  }
 
   var main = document.querySelector('[data-gallery-main]');
   var dots = document.querySelector('[data-gallery-dots]');
@@ -339,6 +367,18 @@
       if (soon) soon.hidden = true;
       rel.appendChild(node);
     });
+  }
+
+  /* the sticky order bar is a fixed overlay: give the page its exact height
+     back as padding so nothing sits under it */
+  var bar = document.querySelector('.orf-stickybar');
+  if (bar) {
+    var setBarHeight = function () {
+      document.documentElement.style.setProperty('--stickybar-h', bar.offsetHeight + 'px');
+    };
+    setBarHeight();
+    window.addEventListener('resize', setBarHeight);
+    window.addEventListener('load', setBarHeight);
   }
 
   document.title = p.name + ' — Orfalis';

@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-cOqMS597Dw253hKlw5kDoaGTthVJItQKdLRMatQ8p0w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-M72L65H2WRfAvL5wQmTOpP/77GKHKcxKtqz6PqZG2Lk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -51,6 +51,12 @@
   </div>
 </header>
 <main id="main" class="orf-pdp-page">
+  <div class="orf-pdp__empty" data-pdp-empty hidden>
+    <p class="orf-eyebrow">The Shop</p>
+    <h1 class="orf-h2" data-pdp-empty-title></h1>
+    <p class="orf-body" data-pdp-empty-body></p>
+    <p class="orf-pdp__empty-cta"><a class="orf-btn orf-btn--primary" href="shop.html" data-pdp-empty-cta></a></p>
+  </div>
   <section class="orf-pdp">
     <div class="orf-pdp__grid">
       <div class="orf-gallery">
@@ -130,16 +136,12 @@
 </footer>
 
 <div class="orf-stickybar">
-  <div class="orf-stickybar__price">
-    <span class="orf-price" data-pdp-price></span>
-    
-  </div>
   <a class="orf-btn orf-btn--primary" href="https://instagram.com/orfaliis" rel="noopener" data-pdp-primary></a>
 </div>
 
 <template id="tpl-related">
   <a class="orf-coll" href="product.html">
-    <div class="orf-coll__media"><img src="" alt="" width="900" height="1125"></div>
+    <div class="orf-coll__media"><img alt="" width="900" height="1125"></div>
     <h3 class="orf-h3 orf-related__name" data-rel-name></h3>
     <p class="orf-related__price" data-rel-price></p>
     <span class="orf-textlink orf-related__soon" data-rel-soon hidden></span>

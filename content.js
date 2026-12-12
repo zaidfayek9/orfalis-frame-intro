@@ -69,7 +69,7 @@ window.CONTENT = {
   museum: {
     eyebrow: 'The Museum',
     title: 'The pieces introduce themselves.',
-    lead: 'Three chapters for every piece: who it is, what it is made of, where it came from, and how to take it home.',
+    lead: 'Four chapters for every piece: who it is, what it is made of, where it came from, and how to take it home.',
     cta: 'Discover My Story',
     exhibits: [
       { name: 'The Emblem', href: 'product.html?p=emblem-locket', image: 'photos/m-emblem.jpg', tone: 'light',
@@ -90,8 +90,8 @@ window.CONTENT = {
   instagram: {
     eyebrow: 'Instagram',
     title: 'Follow the Studio',
-    body: 'New work, process and pieces first on @orfaliis.',
-    cta: { label: 'Open Instagram', href: 'https://instagram.com/orfaliis' },
+    body: 'New work, process and new pieces — first on Instagram.',
+    cta: { label: 'Message the studio on Instagram', href: 'https://instagram.com/orfaliis' },
     items: [
       { src: 'photos/ig1.jpg', alt: 'Meadowlight butterfly pendant on green gingham' },
       { src: 'photos/ig2.jpg', alt: 'Gold sun earrings on a plate before a painted landscape' },
@@ -106,15 +106,9 @@ window.CONTENT = {
     eyebrow: 'Gifting',
     title: 'The Art of Gifting',
     body: 'Every piece leaves the studio in a box, wrapped in tissue, with a printed card.',
-    cta: { label: 'Ask About Gifting', href: 'contact.html#help' },
+    cta: { label: 'Message the studio on Instagram', href: 'https://instagram.com/orfaliis' },
     image: 'photos/gift.jpg',
     alt: 'An Emblem locket in a navy box with letters and a wax seal'
-  },
-
-  reviews: {
-    eyebrow: 'Reviews',
-    title: 'In Their Words',
-    empty: 'Reviews are being collected.'
   },
 
   footer: {
@@ -143,8 +137,8 @@ window.CONTENT.video = {
   title: 'Nine years, one studio, every piece made by hand.',
   poster: 'photos/video-poster.jpg',
   posterAlt: 'A woman in white releasing butterflies in a garden',
-  desktop: 'video/film-desktop.mp4',
-  mobile: 'video/film.mp4',
+  desktop: null,
+  mobile: null,
   posterWide: 'photos/video-poster-desktop.jpg',
   labels: { play: 'Play video', pause: 'Pause video', mute: 'Mute video', unmute: 'Unmute video' }
 };
@@ -155,7 +149,7 @@ window.CONTENT.shop = {
   title: 'The Shop',
   intro: 'Explore the collections.',
   cardCta: 'Explore Collection',
-  cardCtaSoon: 'Collection page coming soon',
+  cardCtaSoon: '',
   craftLine: 'Every piece is made by hand in the studio.',
   backToShop: 'Back to the Shop',
   collections: [
@@ -200,9 +194,7 @@ window.CONTENT.pieces = [
     ],
     specs: [
       { label: 'Material', value: 'Antique brass, gold, silver' },
-      { label: 'Finish', value: 'The three materials are the finish options.' },
       { label: 'Type', value: 'Locket' },
-      { label: 'Shipping & Returns', value: 'Shipping is quoted before dispatch.' }
     ],
     quietNote: 'Size, production time and care are confirmed with the studio before ordering.',
     notices: ['Made by hand in Egypt.']
@@ -223,7 +215,6 @@ window.CONTENT.pieces = [
       { label: 'Material', value: 'Brass, Chinese gold, resin' },
       { label: 'Finish', value: 'Chinese gold' },
       { label: 'Colours', value: 'Pink, Green, Blue' },
-      { label: 'Shipping & Returns', value: 'Shipping is quoted before dispatch.' }
     ],
     quietNote: 'Size, production time and care are confirmed with the studio before ordering.',
     notices: ['Made by hand in Egypt.', 'Every butterfly differs in colour by up to 10%, so each piece is unique.']
@@ -243,7 +234,6 @@ window.CONTENT.pieces = [
     specs: [
       { label: 'Type', value: 'Portrait locket necklace' },
       { label: 'Versions', value: 'Shell pearls · gold, black and white · olive branch' },
-      { label: 'Shipping & Returns', value: 'Shipping is quoted before dispatch.' }
     ],
     quietNote: 'Material, size, production time and care are confirmed with the studio before ordering.',
     notices: ['Made by hand in Egypt.']
@@ -251,7 +241,7 @@ window.CONTENT.pieces = [
   {
     slug: 'brides-pearl-set',
     collection: 'Orfalis Brides', collectionSlug: 'brides',
-    name: 'Brides Pearl Set',
+    name: 'Bridal Pearl Set',
     price: 'Price on request', priceNote: '', availability: '',
     story: 'A bridal set from the Orfalis Brides collection.',
     image: 'photos/f-brides.jpg',
@@ -260,7 +250,6 @@ window.CONTENT.pieces = [
       { src: 'photos/f-brides.jpg', alt: 'Pearl pieces arranged on a stand before a mirror' }
     ],
     specs: [
-      { label: 'Shipping & Returns', value: 'Shipping is quoted before dispatch.' }
     ],
     quietNote: 'Material, size, pieces, production time and care are confirmed with the studio before ordering.',
     notices: ['Made by hand in Egypt.']
@@ -269,10 +258,13 @@ window.CONTENT.pieces = [
 
 /* shared product-page copy */
 window.CONTENT.pdp = {
-  ctaPrimary: 'Order on Instagram',
+  ctaPrimary: 'Message the studio on Instagram',
   ctaPrimaryHref: 'https://instagram.com/orfaliis',
-  ctaNote: "Orders are placed in the studio's Instagram direct messages. WhatsApp is not available yet.",
+  ctaNote: "Orders are placed in the studio's Instagram direct messages.",
   ctaSecondary: 'Discover the Story',
   relatedTitle: 'You May Also Like',
-  quietLabel: 'Confirmed with the studio'
+  quietLabel: 'Confirmed with the studio',
+  emptyTitle: "This piece isn't available.",
+  emptyBody: 'Browse the Shop to see every piece the studio has published.',
+  emptyCta: 'Go to the Shop'
 };

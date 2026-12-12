@@ -386,15 +386,8 @@ body.is-menu-open { overflow: hidden; }
   padding-bottom: 0.05em;
   color: var(--paper);
   white-space: nowrap;
-  /* The wordmark belongs to the cover photo. On the other two slides it fades
-     out on the same 1400ms curve as the crossfade and keeps its space, so the
-     small line does not move. */
-  transition: opacity 1400ms cubic-bezier(.4, 0, .2, 1);
-}
-.orf-hero[data-slide="1"] .orf-hero__mark,
-.orf-hero[data-slide="2"] .orf-hero__mark { opacity: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .orf-hero__mark { transition: none; }
+  /* the wordmark stays on every slide: it is the studio's name, not a caption
+     for the first photograph */
 }
 .orf-hero__tagline {
   --ls: clamp(1.8px, 0.333vw, 5px);
@@ -1529,7 +1522,7 @@ body.is-menu-open { overflow: hidden; }
   background: none;
   border: 0;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 16px;
   font-weight: 500;
   letter-spacing: 1.3px;
@@ -1598,7 +1591,7 @@ html.orf-intro-on .orf-intro {
   background: var(--ink);
   overflow: hidden;
   opacity: 1;
-  transition: opacity 600ms ease;
+  transition: opacity 420ms ease;
 }
 .orf-intro.is-out { opacity: 0; }
 
@@ -1617,9 +1610,9 @@ html.orf-intro-on .orf-intro {
   border: 1px solid rgba(239, 235, 228, 0.38);
   color: #EFEBE4;
   font-family: inherit;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
   opacity: 0;
@@ -1665,3 +1658,147 @@ html.orf-intro-on .orf-intro {
   .orf-intro__skip { animation: none; opacity: 1; }
   .orf-intro { transition-duration: 200ms; }
 }
+
+
+/* ============================================================
+   Review pass 2 — audit fixes (touch, overlay, contrast, states)
+   ============================================================ */
+
+/* [hidden] has to win over a component's own display value */
+[hidden] { display: none !important; }
+
+/* 3. The intro owns the screen while it runs: no scrolling behind it */
+html.orf-intro-on,
+html.orf-intro-on body { overflow: hidden; }
+
+/* 4. Touch targets — 44px hit areas, drawn invisibly, so no type moves */
+.orf-wordmark { display: inline-flex; align-items: center; min-height: 44px; }
+.orf-nav a { position: relative; }
+.orf-nav a::after {
+  content: "";
+  position: absolute;
+  left: -6px; right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 44px;
+}
+.orf-footer__legal a,
+.orf-acc__list a { min-height: 44px; }
+
+/* 7. Museum on wide screens: a stronger wash under the copy, so the words
+   never depend on how bright the photograph behind them is */
+@media (min-width: 768px) {
+  .orf-museum[data-mode="horizontal"] .orf-scene__scrim {
+    background:
+      linear-gradient(to top,
+        rgba(16, 17, 20, 0.98) 0%,
+        rgba(16, 17, 20, 0.96) 34%,
+        rgba(16, 17, 20, 0.90) 52%,
+        rgba(16, 17, 20, 0.70) 72%,
+        rgba(16, 17, 20, 0.22) 90%,
+        rgba(16, 17, 20, 0) 100%),
+      linear-gradient(to right,
+        rgba(16, 17, 20, 0.58) 0%,
+        rgba(16, 17, 20, 0.30) 44%,
+        rgba(16, 17, 20, 0) 72%);
+  }
+  .orf-museum[data-mode="horizontal"] .orf-scene[data-tone="light"] .orf-scene__scrim {
+    background:
+      linear-gradient(to top,
+        rgba(16, 17, 20, 0.99) 0%,
+        rgba(16, 17, 20, 0.97) 34%,
+        rgba(16, 17, 20, 0.93) 52%,
+        rgba(16, 17, 20, 0.78) 72%,
+        rgba(16, 17, 20, 0.30) 90%,
+        rgba(16, 17, 20, 0) 100%),
+      linear-gradient(to right,
+        rgba(16, 17, 20, 0.64) 0%,
+        rgba(16, 17, 20, 0.34) 44%,
+        rgba(16, 17, 20, 0) 72%);
+  }
+  .orf-scene__body .orf-eyebrow,
+  .orf-scene__body .orf-h2,
+  .orf-scene__meta,
+  .orf-textlink--light {
+    text-shadow: 0 1px 2px rgba(16, 17, 20, 0.55), 0 10px 34px rgba(16, 17, 20, 0.6);
+  }
+}
+
+/* 11. Focus ring on the dark sections: ivory on ink clears 3:1 easily */
+.orf-museum :focus-visible,
+.orf-video :focus-visible,
+.orf-hero :focus-visible {
+  outline: 2px solid #F4F3EF;
+  outline-offset: 3px;
+}
+.orf-museum[data-mode="horizontal"] .orf-museum__track:focus-visible .orf-scene.is-current::after {
+  border-color: #FFFDF8;
+  box-shadow: 0 0 0 3px rgba(16, 17, 20, 0.75);
+}
+
+/* 12. A pressed state on everything that can be pressed */
+.orf-btn:active { transform: translateY(1px); }
+.orf-btn--primary:active { background: var(--ink); border-color: var(--ink); }
+.orf-btn--secondary:active { background: var(--line); border-color: var(--umber); }
+.orf-btn--ghost:active { background: rgba(244, 243, 239, 0.26); }
+.orf-textlink:active { box-shadow: inset 0 -2px 0 var(--umber); opacity: 0.72; }
+.orf-nav a:active,
+.orf-menu a:active,
+.orf-nav-ext:active,
+.orf-acc__list a:active,
+.orf-footer__legal a:active { color: var(--umber); }
+.orf-wordmark:active { color: var(--umber); }
+.orf-filter__btn:active { color: var(--ink); }
+.orf-coll:active .orf-coll__media img { transform: scale(1.02); }
+.orf-home-coll__link:active { opacity: 0.86; }
+.orf-gallery__dots button:active span { background: var(--umber-deep); }
+.orf-intro__skip:active { background: rgba(239, 235, 228, 0.16); }
+
+/* 8. Filter chips on a phone: 44px wide, 12px type, a wider edge fade */
+@media (max-width: 767px) {
+  .orf-filter__btn { min-width: 44px; padding: 0 12px; }
+  .orf-filter__btn:first-of-type { padding-left: 0; }
+  .orf-filter.is-more-left { --fade-l: 34px; }
+  .orf-filter.is-more-right { --fade-r: 34px; }
+}
+
+/* 10. The phone menu is a layer over the page, not a block that pushes it */
+@media (max-width: 767px) {
+  .orf-menu {
+    position: fixed;
+    top: var(--header-h);
+    left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    background: var(--paper);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* 1. A piece that is not published: a plain page that says so */
+.orf-pdp__empty {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--space-9) var(--page-margin) var(--section-y);
+}
+.orf-pdp__empty .orf-h2 { margin-top: var(--space-3); }
+.orf-pdp__empty .orf-body { margin-top: var(--space-4); color: var(--muted); max-width: 46ch; }
+.orf-pdp__empty-cta { margin-top: var(--space-6); }
+
+/* 5. The product page clears the sticky order bar by its real height */
+.orf-pdp-page { padding-bottom: calc(var(--stickybar-h, 84px) + 16px); }
+@media (min-width: 1024px) { .orf-pdp-page { padding-bottom: 0; } }
+.orf-stickybar[hidden] { display: none; }
+
+/* 14. A price under a piece on the home row, where the studio has published one */
+.orf-home-coll__price {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 768px) { .orf-home-coll__price { font-size: 12px; } }

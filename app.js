@@ -357,9 +357,7 @@ var HERO_SLIDES = [
   }
 
   if (!src) {
-    /* no files yet: poster only, controls stay visible but inert */
-    if (playBtn) playBtn.setAttribute('aria-disabled', 'true');
-    if (muteBtn) muteBtn.setAttribute('aria-disabled', 'true');
+    /* no film yet: the band is the still alone, with no controls to press */
     return;
   }
 
@@ -459,15 +457,17 @@ var HERO_SLIDES = [
   var estLine = el.querySelector('.orf-logo__est');
 
   if (calm) {
-    after(2200, finish);
+    after(1600, finish);
   } else {
     /* the pen: constant speed in viewBox units, so every stroke draws at the
        same pace no matter how long it is */
     var SPEED = 1250;      /* units per second */
     var STAGGER = 55;      /* ms between paths inside one group */
     var OVERLAP = 140;     /* ms the next group starts before the last ends */
+    var PEN = 1200;        /* the whole drawing is squeezed into this */
     var groups = el.querySelectorAll('.orf-logo__g');
     var t = 150, end = 150;
+    var plan = [];
 
     for (var gi = 0; gi < groups.length; gi++) {
       var paths = groups[gi].querySelectorAll('.orf-logo__line');
@@ -480,21 +480,26 @@ var HERO_SLIDES = [
         p.style.strokeDasharray = len + ' ' + len;
         p.style.strokeDashoffset = len;
         var start = t + pi * STAGGER;
-        var anim = p.animate(
-          [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
-          { duration: dur, delay: start, easing: 'linear', fill: 'both' }
-        );
+        plan.push({ el: p, len: len, dur: dur, start: start });
         groupEnd = Math.max(groupEnd, start + dur);
       }
       t = groupEnd - OVERLAP;
       end = Math.max(end, groupEnd);
     }
 
-    /* the signature, then a beat, then hand over */
-    var sign = end + 220;
-    if (byLine) byLine.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: sign, easing: 'ease', fill: 'both' });
-    if (estLine) estLine.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: sign + 300, easing: 'ease', fill: 'both' });
-    after(sign + 300 + 420 + 720, finish);
+    /* the frame, the signature, then the handover: about 2.5s end to end */
+    var f = Math.min(1, PEN / end);
+    for (var qi = 0; qi < plan.length; qi++) {
+      var step = plan[qi];
+      step.el.animate(
+        [{ strokeDashoffset: step.len }, { strokeDashoffset: 0 }],
+        { duration: step.dur * f, delay: step.start * f, easing: 'linear', fill: 'both' }
+      );
+    }
+    var sign = end * f + 180;
+    if (byLine) byLine.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 340, delay: sign, easing: 'ease', fill: 'both' });
+    if (estLine) estLine.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 340, delay: sign + 220, easing: 'ease', fill: 'both' });
+    after(sign + 220 + 340 + 280, finish);
   }
 
   if (skipBtn) skipBtn.addEventListener('click', finish);

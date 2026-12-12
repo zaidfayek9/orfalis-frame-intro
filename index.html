@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-cOqMS597Dw253hKlw5kDoaGTthVJItQKdLRMatQ8p0w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-M72L65H2WRfAvL5wQmTOpP/77GKHKcxKtqz6PqZG2Lk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="Handcrafted jewelry from Egypt, made by hand in the studio. Meadowlight, The Emblem, Victorian Lockets and Orfalis Brides.">
 <meta name="twitter:image" content="https://zaidfayek9.github.io/orfalis-frame-intro/assets/og/orfalis-og.jpg">
 <link rel="canonical" href="https://zaidfayek9.github.io/orfalis-frame-intro/">
-<script>/* intro runs once per session; this runs before paint so the hero never flashes */try{if(!sessionStorage.getItem("orfalis-intro-seen")){document.documentElement.className+=" orf-intro-on";setTimeout(function(){if(!document.querySelector("[data-intro].is-out"))document.documentElement.classList.remove("orf-intro-on");},7000);}}catch(e){}</script>
+<script>/* intro runs once per session; this runs before paint so the hero never flashes */try{if(!sessionStorage.getItem("orfalis-intro-seen")){document.documentElement.className+=" orf-intro-on";setTimeout(function(){if(!document.querySelector("[data-intro].is-out"))document.documentElement.classList.remove("orf-intro-on");},4000);}}catch(e){}</script>
 <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
@@ -147,7 +147,7 @@
     <div class="orf-museum__intro">
       <p class="orf-eyebrow">The Museum</p>
       <h2 class="orf-h2" id="museum-title">The pieces introduce themselves.</h2>
-      <p class="orf-lead">Three chapters for every piece: who it is, what it is made of, where it came from, and how to take it home.</p>
+      <p class="orf-lead">Four chapters for every piece: who it is, what it is made of, where it came from, and how to take it home.</p>
     </div>
 
     <div class="orf-museum__stage">
@@ -206,14 +206,6 @@
       <div class="orf-video__text">
         <h2 class="orf-h2" id="video-title" data-video-title></h2>
       </div>
-      <div class="orf-video__controls">
-        <button class="orf-video__btn" type="button" data-video-play aria-label="Pause video" aria-pressed="true">
-          <span class="orf-video__icon orf-video__icon--pause" aria-hidden="true"></span>
-        </button>
-        <button class="orf-video__btn" type="button" data-video-mute aria-label="Unmute video" aria-pressed="true">
-          <span class="orf-video__icon orf-video__icon--muted" aria-hidden="true"></span>
-        </button>
-      </div>
     </div>
   </section>
 
@@ -223,7 +215,7 @@
       <div class="orf-section-head">
         <p class="orf-eyebrow">Instagram</p>
         <h2 class="orf-h2" id="ig-title">Follow the Studio</h2>
-        <p class="orf-body">New work, process and pieces first on @orfaliis.</p>
+        <p class="orf-body">New work, process and new pieces — first on Instagram.</p>
       </div>
       <ul class="orf-ig__grid">
         <li><img src="photos/ig1.jpg" width="800" height="800" alt="Meadowlight butterfly pendant on green gingham"></li>
@@ -302,15 +294,16 @@
 <template id="tpl-home-piece">
   <li class="orf-home-coll">
     <a class="orf-home-coll__link" href="product.html">
-      <span class="orf-home-coll__media"><img src="" alt="" width="600" height="600" loading="lazy"></span>
+      <span class="orf-home-coll__media"><img alt="" width="600" height="600" loading="lazy"></span>
       <span class="orf-home-coll__name" data-piece-name></span>
+      <span class="orf-home-coll__price" data-piece-price hidden></span>
     </a>
   </li>
 </template>
 
 <template id="tpl-coll">
   <a class="orf-coll" href="product.html">
-    <div class="orf-coll__media"><img src="" alt="" width="900" height="1125"></div>
+    <div class="orf-coll__media"><img alt="" width="900" height="1125"></div>
     <h2 class="orf-h3 orf-coll__name" data-coll-name></h2>
     <p class="orf-coll__line" data-coll-line></p>
     <span class="orf-textlink orf-coll__cta" data-coll-cta></span>
