@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-cOqMS597Dw253hKlw5kDoaGTthVJItQKdLRMatQ8p0w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Museum — Orfalis</title>
+<meta name="description" content="Three chapters for every piece: who it is, what it is made of, where it came from, and how to take it home.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orfalis">
+<meta property="og:title" content="The Museum — Orfalis">
+<meta property="og:description" content="Three chapters for every piece: who it is, what it is made of, where it came from, and how to take it home.">
+<meta property="og:image" content="https://zaidfayek9.github.io/orfalis-frame-intro/assets/og/orfalis-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://zaidfayek9.github.io/orfalis-frame-intro/museum.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Museum — Orfalis">
+<meta name="twitter:description" content="Three chapters for every piece: who it is, what it is made of, where it came from, and how to take it home.">
+<meta name="twitter:image" content="https://zaidfayek9.github.io/orfalis-frame-intro/assets/og/orfalis-og.jpg">
+<link rel="canonical" href="https://zaidfayek9.github.io/orfalis-frame-intro/museum.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+<style>
+  .orf-page-head { padding-bottom: var(--space-6); }
+  [data-exhibit-list] > .orf-exhibit:first-child { padding-top: var(--space-7); }
+</style>
+</head>
+<body>
+<a class="orf-skip" href="#main">Skip to content</a>
+<header class="orf-header" id="top">
+  <div class="orf-header__inner">
+    <button class="orf-menu-btn" type="button" aria-expanded="false" aria-controls="orf-menu">Menu</button>
+    <a class="orf-wordmark" href="#top" aria-label="Orfalis, home">Orfalis</a>
+    <nav class="orf-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="museum.html" aria-current="page">The Museum</a>
+      <a href="story.html">Our Story</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="orf-nav-ext" href="https://instagram.com/orfaliis" rel="noopener">Instagram</a>
+  </div>
+  <div class="orf-menu" id="orf-menu" hidden>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="museum.html" aria-current="page">The Museum</a>
+    <a href="story.html">Our Story</a>
+    <a href="contact.html">Contact</a>
+    <a class="orf-menu__ext" href="https://instagram.com/orfaliis" rel="noopener">Instagram</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="orf-page-head">
+    <p class="orf-eyebrow">The Museum</p>
+    <h1 class="orf-h1">The pieces introduce themselves.</h1>
+    <p class="orf-lead">Three chapters for every piece: who it is, what it is made of, where it came from, and how to take it home.</p>
+  </section>
+
+  <div data-exhibit-list></div>
+
+</main>
+
+<template id="tpl-exhibit">
+  <section class="orf-exhibit">
+    <div class="orf-exhibit__media"><img src="" alt="" width="900" height="1125"></div>
+    <div class="orf-exhibit__text">
+      <p class="orf-eyebrow" data-ex-name></p>
+      <h2 class="orf-h2" data-ex-line></h2>
+      <p class="orf-exhibit__meta" data-ex-meta></p>
+      <a class="orf-textlink orf-exhibit__cta" href="product.html" data-ex-cta>Discover My Story</a>
+    </div>
+  </section>
+</template>
+
+<footer class="orf-footer">
+  <div class="orf-wrap">
+    <div class="orf-footer__top">
+      <p class="orf-footer__brand">Handcrafted ethereal jewelry by Eman Atef. Based in Egypt.</p>
+    </div>
+
+    <div class="orf-footer__cols">
+      <details class="orf-acc" open>
+        <summary class="orf-acc__sum">Explore</summary>
+        <ul class="orf-acc__list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="museum.html">The Museum</a></li>
+          <li><a href="story.html">Our Story</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </details>
+
+      <details class="orf-acc" open>
+        <summary class="orf-acc__sum">Help</summary>
+        <ul class="orf-acc__list">
+          <li><a href="contact.html#ordering">How to Order</a></li>
+          <li><a href="contact.html#shipping">Shipping</a></li>
+          <li><a href="contact.html#custom">Custom Orders</a></li>
+          <li><a href="contact.html#payment">Payment &amp; Returns</a></li>
+        </ul>
+      </details>
+
+      <details class="orf-acc" open>
+        <summary class="orf-acc__sum">Contact</summary>
+        <ul class="orf-acc__list">
+          <li><a href="https://instagram.com/orfaliis" rel="noopener">Instagram</a></li>
+          <li><a href="contact.html">Ask the studio</a></li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="orf-footer__bottom">
+      <p class="orf-footer__legal"><a href="privacy.html">Privacy Policy</a><span class="orf-dot" aria-hidden="true"></span><a href="terms.html">Terms &amp; Conditions</a></p>
+      <p class="orf-footer__copy">&copy; 2026 Orfalis. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<script src="content.js"></script>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

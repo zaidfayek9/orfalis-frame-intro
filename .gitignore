@@ -1,0 +1,27 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+
+# Local env / secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Tooling
+node_modules/
+package-lock.json
+npm-debug.log*
+.vercel/
