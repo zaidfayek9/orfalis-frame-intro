@@ -137,10 +137,10 @@ window.CONTENT.video = {
   title: 'Nine years, one studio, every piece made by hand.',
   poster: 'photos/video-poster.jpg',
   posterAlt: 'A woman in white releasing butterflies in a garden',
-  desktop: null,
-  mobile: null,
+  desktop: 'video/film-desktop.mp4',
+  mobile: 'video/film.mp4',
   posterWide: 'photos/video-poster-desktop.jpg',
-  labels: { play: 'Play video', pause: 'Pause video', mute: 'Mute video', unmute: 'Unmute video' }
+  labels: { play: 'Play the film', pause: 'Pause the film', mute: 'Mute the film', unmute: 'Unmute the film' }
 };
 
 /* ============ Shop page ============ */

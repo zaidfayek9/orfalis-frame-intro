@@ -296,8 +296,10 @@ var HERO_SLIDES = [
   frame();
 })();
 
-/* Video band: play only while on screen, pause off screen, detach when far,
-   respect reduced motion, and never fight the visitor's own pause. */
+/* Video band: plays only while it is on screen, pauses when it leaves, detaches
+   when it is far away, and never fights the visitor's own pause.
+   The sound starts off: the film autoplays muted and the sound button turns it
+   on. If the browser blocks that autoplay, the play button starts the film. */
 (function () {
   var band = document.querySelector('[data-video]');
   if (!band) return;
@@ -309,10 +311,10 @@ var HERO_SLIDES = [
   var muteBtn = band.querySelector('[data-video-mute]');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var wide = window.matchMedia('(min-width: 768px)');
+  var labels = C.labels || {};
 
   if (title && C.title) title.textContent = C.title;
   if (poster && C.posterAlt) poster.alt = C.posterAlt;
-  var labels = C.labels || {};
 
   /* the film has a wide cut and a portrait cut; the still behind it follows the
      same rule, so a wide frame shows a wide still instead of a portrait strip */
@@ -325,25 +327,54 @@ var HERO_SLIDES = [
   if (wide.addEventListener) wide.addEventListener('change', syncPoster);
   else if (wide.addListener) wide.addListener(syncPoster);
 
+  function hideControls() {
+    if (playBtn) playBtn.hidden = true;
+    if (muteBtn) muteBtn.hidden = true;
+  }
+
   var src = wide.matches ? C.desktop : C.mobile;
+  if (!src) { hideControls(); return; }           /* no film file: the still alone */
+  if (calm.matches) { hideControls(); return; }   /* reduced motion: still only */
+
   var video = null;
+  var userPaused = false;
+
+  function setPlaying(on) {
+    if (playBtn) {
+      playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      playBtn.setAttribute('aria-label', on ? (labels.pause || 'Pause the film') : (labels.play || 'Play the film'));
+    }
+    band.classList.toggle('is-playing', on);
+  }
+
+  function setMuted(on) {
+    if (!muteBtn) return;
+    muteBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    muteBtn.setAttribute('aria-label', on ? (labels.unmute || 'Unmute the film') : (labels.mute || 'Mute the film'));
+  }
 
   function attach() {
-    if (video || !src || !frame) return;
+    if (video || !frame) return;
     video = document.createElement('video');
     video.className = 'orf-video__video';
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
-    video.preload = 'none';
+    video.preload = 'auto';
     video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('aria-label', C.posterAlt || 'The Orfalis film');
     if (poster && poster.currentSrc) video.poster = poster.currentSrc;
     video.src = src;
     frame.insertBefore(video, frame.firstChild);
     /* the poster stays under the film: the video paints over it once it has
        frames, and if it never starts (data saver, blocked autoplay) the real
        photo shows instead of the blurred fill */
-    video.addEventListener('error', function () { if (poster) poster.style.visibility = ''; });
+    video.addEventListener('play', function () { setPlaying(true); });
+    video.addEventListener('pause', function () { setPlaying(false); });
+    video.addEventListener('volumechange', function () { setMuted(video.muted); });
+    video.addEventListener('error', function () { setPlaying(false); });
+    setMuted(true);
   }
 
   function detach() {
@@ -353,42 +384,21 @@ var HERO_SLIDES = [
     video.load();
     video.remove();
     video = null;
-    if (poster) poster.style.visibility = '';
+    setPlaying(false);
   }
 
-  if (!src) {
-    /* no film yet: the band is the still alone, with no controls to press */
-    return;
-  }
-
-  if (calm.matches) {
-    if (playBtn) playBtn.hidden = true;
-    if (muteBtn) muteBtn.hidden = true;
-    return;
-  }
-
-  var userPaused = false;
-
-  function setPlayState(playing) {
-    if (playBtn) {
-      playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      playBtn.setAttribute('aria-label', playing ? (labels.pause || 'Pause video') : (labels.play || 'Play video'));
-    }
+  function tryPlay() {
+    if (!video || userPaused) return;
+    var p = video.play();
+    /* a blocked autoplay leaves the button reading "Play the film", and the
+       button itself always starts it because a click is a user gesture */
+    if (p && p.catch) p.catch(function () { setPlaying(false); });
   }
 
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        attach();
-        if (video && !userPaused) {
-          var p = video.play();
-          if (p && p.catch) p.catch(function () {});
-          setPlayState(true);
-        }
-      } else if (video) {
-        video.pause();
-        setPlayState(false);
-      }
+      if (e.isIntersecting) { attach(); tryPlay(); }
+      else if (video) video.pause();
     });
   }, { threshold: 0.25 });
   io.observe(band);
@@ -399,20 +409,20 @@ var HERO_SLIDES = [
   far.observe(band);
 
   if (playBtn) playBtn.addEventListener('click', function () {
-    if (!video) return;
-    if (video.paused) { video.play(); userPaused = false; setPlayState(true); }
-    else { video.pause(); userPaused = true; setPlayState(false); }
+    if (!video) { userPaused = false; attach(); tryPlay(); return; }
+    if (video.paused) { userPaused = false; tryPlay(); }
+    else { userPaused = true; video.pause(); }
   });
 
   if (muteBtn) muteBtn.addEventListener('click', function () {
     if (!video) return;
     video.muted = !video.muted;
-    muteBtn.setAttribute('aria-pressed', video.muted ? 'true' : 'false');
-    muteBtn.setAttribute('aria-label', video.muted ? (labels.unmute || 'Unmute video') : (labels.mute || 'Mute video'));
   });
 
-  setPlayState(false);
+  setPlaying(false);
+  setMuted(true);
 })();
+
 /* Intro: the Orfalis frame draws itself in ivory line, the studio signature
    fades in, then it hands over to the hero. Once per session, skippable. */
 (function () {
