@@ -282,29 +282,97 @@
     return;
   }
 
-  var main = document.querySelector('[data-gallery-main]');
-  var dots = document.querySelector('[data-gallery-dots]');
-  if (main && p.gallery && p.gallery.length) {
-    var show = function (i) {
-      main.src = p.gallery[i].src;
-      main.alt = p.gallery[i].alt;
-      if (dots) {
-        [].slice.call(dots.children).forEach(function (b, k) {
-          b.setAttribute('aria-current', k === i ? 'true' : 'false');
-        });
-      }
-    };
-    if (dots) {
-      p.gallery.forEach(function (g, i) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.setAttribute('aria-label', 'View image ' + (i + 1));
-        b.innerHTML = '<span></span>';
-        b.addEventListener('click', function () { show(i); });
-        dots.appendChild(b);
-      });
+  /* The gallery is one horizontal strip: the browser swipes it on a touch
+     screen, a mouse drags it on a desktop, and the arrow keys step it.
+     No dots: the photographs are the only marker. */
+  var track = document.querySelector('[data-gallery-track]');
+  if (track && p.gallery && p.gallery.length) {
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var count = p.gallery.length;
+
+    track.textContent = '';
+    p.gallery.forEach(function (g, i) {
+      var img = document.createElement('img');
+      img.className = 'orf-gallery__img';
+      img.src = g.src;
+      img.alt = g.alt;
+      img.width = 900;
+      img.height = 1125;
+      if (i > 0) img.loading = 'lazy';
+      track.appendChild(img);
+    });
+    track.setAttribute('aria-label', p.name + ' — ' + count + (count === 1 ? ' photograph' : ' photographs'));
+    track.setAttribute('role', 'group');
+    if (count > 1) {
+      track.setAttribute('tabindex', '0');
+      track.classList.add('is-swipeable');
+    } else {
+      track.removeAttribute('tabindex');
     }
-    show(0);
+
+    var slideWidth = function () { return track.clientWidth || 1; };
+    var current = function () {
+      return Math.max(0, Math.min(count - 1, Math.round(track.scrollLeft / slideWidth())));
+    };
+    var goTo = function (i, smooth) {
+      i = Math.max(0, Math.min(count - 1, i));
+      track.scrollTo({ left: i * slideWidth(), behavior: (smooth && !calm) ? 'smooth' : 'auto' });
+    };
+
+    /* keyboard: the strip is a tab stop, arrows step one photograph */
+    track.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'Home' && k !== 'End') return;
+      e.preventDefault();
+      if (k === 'Home') goTo(0, true);
+      else if (k === 'End') goTo(count - 1, true);
+      else goTo(current() + (k === 'ArrowRight' ? 1 : -1), true);
+    });
+
+    /* mouse: press, drag, release. Snap is off while the pointer is down, so
+       the strip follows the hand exactly, and back on at release so it lands
+       on one photograph. Touch is left to the browser's own snap scrolling. */
+    var dragging = false, moved = false, startX = 0, startLeft = 0, pointerId = null;
+
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.button !== 0 || count < 2) return;
+      dragging = true;
+      moved = false;
+      startX = e.clientX;
+      startLeft = track.scrollLeft;
+      pointerId = e.pointerId;
+      track.classList.add('is-dragging');
+      if (track.setPointerCapture) {
+        try { track.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    });
+
+    track.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) < 4) return;
+      moved = true;
+      e.preventDefault();
+      track.scrollLeft = startLeft - dx;
+    });
+
+    var endDrag = function () {
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove('is-dragging');
+      if (pointerId !== null && track.releasePointerCapture) {
+        try { track.releasePointerCapture(pointerId); } catch (err) {}
+      }
+      pointerId = null;
+      if (moved) goTo(current(), true);
+    };
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+
+    /* a resize can leave a photograph half in view: re-align on the one it was on */
+    var realign = function () { goTo(current(), false); };
+    window.addEventListener('resize', realign);
+    window.addEventListener('load', realign);
   }
 
   var collLink = document.querySelector('[data-pdp-collection]');
